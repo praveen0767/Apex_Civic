@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px; /* Offset for fixed header */
+}
+
+@layer base {
+  :root {
+    --apex-blue: #5B9BD5;      /* Primary Civic Blue */
+    --apex-sky: #8CC7E8;       /* Secondary Sky Blue */
+    --apex-deep: #245B85;      /* Deep Civic Blue */
+    --apex-soft: #F3F8FC;      /* Soft Blue Background */
+    --apex-charcoal: #202B33;  /* Charcoal */
+    --apex-white: #FFFFFF;
+
+    --text-primary: var(--apex-charcoal);
+    --text-secondary: var(--apex-deep);
+    --bg-main: var(--apex-white);
+
+    /* Dashboard & Shadcn UI Tokens */
+    --background: var(--apex-white);
+    --foreground: var(--apex-charcoal);
+    --card: #FFFFFF;
+    --card-foreground: var(--apex-charcoal);
+    --popover: #FFFFFF;
+    --popover-foreground: var(--apex-charcoal);
+    --primary: var(--apex-blue);
+    --primary-foreground: #FFFFFF;
+    --secondary: var(--apex-soft);
+    --secondary-foreground: var(--apex-deep);
+    --muted: var(--apex-soft);
+    --muted-foreground: #64748B;
+    --accent: var(--apex-blue);
+    --accent-foreground: #FFFFFF;
+    --destructive: #DC2626; /* Standard red */
+    --destructive-foreground: #FFFFFF;
+    --border: #E2E8F0;
+    --input: #E2E8F0;
+    --ring: var(--apex-blue);
+    --radius: 0.5rem;
+
+    /* Semantic UI Names */
+    --color-apex-charcoal: var(--apex-charcoal);
+    --color-apex-deep: var(--apex-deep);
+    --color-apex-blue: var(--apex-blue);
+    --color-surface-soft: var(--apex-soft);
+    --color-neutral-charcoal: var(--apex-charcoal);
+  }
+
+  body {
+    @apply bg-white text-apex-charcoal font-sans antialiased overflow-x-hidden transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-sans tracking-tight leading-[1.2] text-apex-deep;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    @apply font-bold mb-6;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    @apply font-bold mb-4;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    @apply font-semibold mb-3;
+  }
+
+  p {
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    @apply leading-relaxed text-apex-charcoal/90 font-sans mb-4;
+  }
+}
+
+@layer components {
+  .premium-card {
+    @apply bg-white border border-apex-soft shadow-sm hover:shadow-md transition-all duration-300 rounded-xl p-6;
+  }
+
+  .nav-link {
+    @apply text-sm font-sans font-semibold text-apex-charcoal hover:text-apex-blue transition-colors duration-300 relative whitespace-nowrap;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-apex-blue text-white px-8 py-3 text-sm md:text-base font-semibold hover:bg-apex-deep transition-all duration-300 rounded-md shadow-sm;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center bg-white border border-apex-soft text-apex-deep px-8 py-3 text-sm md:text-base font-semibold hover:bg-apex-soft transition-all duration-300 rounded-md shadow-sm;
+  }
+
+  .apex-divider {
+    @apply w-12 h-[2px] bg-apex-blue/50 my-6;
+  }
+}
